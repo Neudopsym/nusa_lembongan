@@ -260,10 +260,17 @@ p { margin: 0; }
 .toc ul { list-style: none; margin: 0; padding: 12px 0; display: flex; gap: 22px; overflow-x: auto; white-space: nowrap; font-size: 15px; scrollbar-width: none; }
 .toc a { color: var(--ink-soft); text-decoration: none; font-weight: 600; }
 .toc a.active, .toc a:hover { color: var(--sea); }
-/* UKÁŽKA: provizórny obrázok ukazka_obr.jpg na miestach budúcich fotiek. Orezáva sa cez object-fit podľa pomeru strán. Pri nasadení skutočných fotiek tieto pravidlá presunúť do style.css. */
-.pic { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--radius); background: var(--sea-tint); }
-.pic.r-16x9 { aspect-ratio: 16 / 9; } .pic.r-4x3 { aspect-ratio: 4 / 3; } .pic.r-3x2 { aspect-ratio: 3 / 2; }
-.card .pic { border-radius: 0; }
+/* UKÁŽKA: provizórny obrázok ukazka_obr.jpg na miestach budúcich fotiek, v strede biely rámček s popisom, čo tam bude. Orezáva sa cez object-fit podľa pomeru strán. Pri nasadení skutočných fotiek .pic-label zmazať a pravidlá pre obrázky presunúť do style.css. */
+.pic-wrap { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--sea-tint); }
+.pic-wrap.r-16x9 { aspect-ratio: 16 / 9; } .pic-wrap.r-4x3 { aspect-ratio: 4 / 3; } .pic-wrap.r-3x2 { aspect-ratio: 3 / 2; }
+.pic-wrap .pic { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card .pic-wrap { border-radius: 0; }
+.pic-label { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: max-content; max-width: calc(100% - 28px); display: grid; gap: 4px; padding: 10px 14px; background: #fff; border-radius: 10px; box-shadow: 0 4px 18px rgba(8,40,45,.18); color: var(--ink); text-align: center; font-size: 13.5px; line-height: 1.4; }
+.pic-label strong { font-size: 14px; }
+.pic-label small { font-family: var(--mono); font-size: 11px; line-height: 1.35; color: var(--ink-soft); }
+.card .pic-label { padding: 7px 10px; gap: 2px; max-width: calc(100% - 20px); }
+.card .pic-label strong { font-size: 12.5px; line-height: 1.3; }
+.card .pic-label small { font-size: 10px; }
 </style>
 <!-- Zvyšok CSS sa načíta bez blokovania vykreslenia. Verziu ?v= zvýšiť pri každej zmene style.css. -->
 <link rel="preload" href="style.css?v=3" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -382,8 +389,11 @@ p { margin: 0; }
     </div>
     <figure>
       <!-- Mapa: vložená Google mapa načítá cookies, proto nejdřív statický obrázek a odkaz, iframe až po souhlasu -->
-      <!-- UKÁŽKA, finálne: Tady bude obrázek se statickou mapou ostrova: Vyznačené: Jungut Batu, Mushroom Bay, Lembongan Village, Yellow Bridge, Nusa Ceningan, místa vylodění · 1200 × 900 -->
-      <img class="pic r-4x3" src="ukazka_obr.jpg" width="1200" height="900" alt="Map of Nusa Lembongan with Jungut Batu, Mushroom Bay and the Yellow Bridge" loading="lazy" decoding="async">
+      <!-- UKÁŽKA: ukazka_obr.jpg s pôvodným popisom v rámčeku. Pri nasadení dať skutočnú fotku a .pic-label zmazať. -->
+      <div class="pic-wrap r-4x3">
+        <img class="pic" src="ukazka_obr.jpg" width="1200" height="900" alt="Map of Nusa Lembongan with Jungut Batu, Mushroom Bay and the Yellow Bridge" loading="lazy" decoding="async">
+        <div class="pic-label" aria-hidden="true"><strong>Tady bude obrázek se statickou mapou ostrova</strong><span>Vyznačené: Jungut Batu, Mushroom Bay, Lembongan Village, Yellow Bridge, Nusa Ceningan, místa vylodění</span><small>alt: „Map of Nusa Lembongan with Jungut Batu, Mushroom Bay and the Yellow Bridge“ · 1200 × 900 · loading="lazy"</small></div>
+      </div>
       <figcaption><a href="https://maps.google.com/?q=Nusa+Lembongan" target="_blank" rel="noopener">Open Nusa Lembongan in Google Maps</a></figcaption>
     </figure>
   </div>
@@ -453,8 +463,11 @@ p { margin: 0; }
       </ol>
     </div>
     <figure>
-      <!-- UKÁŽKA, finálne: Tady bude obrázek s vyloděním na pláži Jungut Batu: Vlastní fotka: lidé vystupují z lodi do mělké vody, zavazadla na písku · 1200 × 800 -->
-      <img class="pic r-3x2" src="ukazka_obr.jpg" width="1200" height="800" alt="Passengers stepping off a fast boat into shallow water at Jungut Batu" loading="lazy" decoding="async">
+      <!-- UKÁŽKA: ukazka_obr.jpg s pôvodným popisom v rámčeku. Pri nasadení dať skutočnú fotku a .pic-label zmazať. -->
+      <div class="pic-wrap r-3x2">
+        <img class="pic" src="ukazka_obr.jpg" width="1200" height="800" alt="Passengers stepping off a fast boat into shallow water at Jungut Batu" loading="lazy" decoding="async">
+        <div class="pic-label" aria-hidden="true"><strong>Tady bude obrázek s vyloděním na pláži Jungut Batu</strong><span>Vlastní fotka: lidé vystupují z lodi do mělké vody, zavazadla na písku</span><small>alt: „Passengers stepping off a fast boat into shallow water at Jungut Batu“ · 1200 × 800 · loading="lazy"</small></div>
+      </div>
       <figcaption>Most fast boats from Sanur land on the beach, not at a jetty.</figcaption>
     </figure>
   </div>
@@ -491,33 +504,51 @@ p { margin: 0; }
     </div>
     <div class="cards">
       <article class="card">
-        <!-- UKÁŽKA, finálne: Tady bude obrázek s mantou při šnorchlování -->
-        <img class="pic r-16x9" src="ukazka_obr.jpg" width="1200" height="675" alt="Manta ray seen while snorkeling off Nusa Penida" loading="lazy" decoding="async">
+        <!-- UKÁŽKA: ukazka_obr.jpg s pôvodným popisom v rámčeku. Pri nasadení dať skutočnú fotku a .pic-label zmazať. -->
+        <div class="pic-wrap r-16x9">
+          <img class="pic" src="ukazka_obr.jpg" width="1200" height="675" alt="Manta ray seen while snorkeling off Nusa Penida" loading="lazy" decoding="async">
+          <div class="pic-label" aria-hidden="true"><strong>Tady bude obrázek s mantou při šnorchlování</strong><small>alt: „Manta ray seen while snorkeling off Nusa Penida“</small></div>
+        </div>
         <div class="card-body"><span class="tag">Snorkeling</span><h3><a href="snorkeling-manta-rays-nusa-lembongan.html">Snorkel with manta rays</a></h3><p>Half-day boat trips take you to the manta sites off Nusa Penida. Mantas are seen there all year.</p><a href="https://www.getyourguide.com/?partner_id=DOPLNIT&amp;cmp=nlid-home-manta" rel="sponsored noopener" target="_blank">Book a manta trip</a></div>
       </article>
       <article class="card">
-        <!-- UKÁŽKA, finálne: Tady bude obrázek s jukungem v mangrovech -->
-        <img class="pic r-16x9" src="ukazka_obr.jpg" width="1200" height="675" alt="Wooden jukung boat in the mangrove forest, Nusa Lembongan" loading="lazy" decoding="async">
+        <!-- UKÁŽKA: ukazka_obr.jpg s pôvodným popisom v rámčeku. Pri nasadení dať skutočnú fotku a .pic-label zmazať. -->
+        <div class="pic-wrap r-16x9">
+          <img class="pic" src="ukazka_obr.jpg" width="1200" height="675" alt="Wooden jukung boat in the mangrove forest, Nusa Lembongan" loading="lazy" decoding="async">
+          <div class="pic-label" aria-hidden="true"><strong>Tady bude obrázek s jukungem v mangrovech</strong><small>alt: „Wooden jukung boat in the mangrove forest, Nusa Lembongan“</small></div>
+        </div>
         <div class="card-body"><span class="tag">Nature</span><h3><a href="nusa-lembongan-mangrove-forest.html">Paddle through the mangroves</a></h3><p>Local boatmen paddle you through the mangrove channels in the north in a traditional jukung. Best around high tide.</p></div>
       </article>
       <article class="card">
-        <!-- UKÁŽKA, finálne: Tady bude obrázek s vlnami u Devil's Tear -->
-        <img class="pic r-16x9" src="ukazka_obr.jpg" width="1200" height="675" alt="Waves crashing into the rocks at Devil's Tear" loading="lazy" decoding="async">
+        <!-- UKÁŽKA: ukazka_obr.jpg s pôvodným popisom v rámčeku. Pri nasadení dať skutočnú fotku a .pic-label zmazať. -->
+        <div class="pic-wrap r-16x9">
+          <img class="pic" src="ukazka_obr.jpg" width="1200" height="675" alt="Waves crashing into the rocks at Devil's Tear" loading="lazy" decoding="async">
+          <div class="pic-label" aria-hidden="true"><strong>Tady bude obrázek s vlnami u Devil's Tear</strong><small>alt: „Waves crashing into the rocks at Devil's Tear“</small></div>
+        </div>
         <div class="card-body"><span class="tag">Viewpoint</span><h3><a href="devils-tear-dream-beach.html">Watch the waves at Devil's Tear</a></h3><p>Waves send up tall plumes of spray on the southwest coast. Come in the late afternoon.</p><p class="safety">Stay well back from the edge. Large waves reach further than they seem.</p></div>
       </article>
       <article class="card">
-        <!-- UKÁŽKA, finálne: Tady bude obrázek se žlutým mostem a Blue Lagoon -->
-        <img class="pic r-16x9" src="ukazka_obr.jpg" width="1200" height="675" alt="The Yellow Bridge between Nusa Lembongan and Nusa Ceningan" loading="lazy" decoding="async">
+        <!-- UKÁŽKA: ukazka_obr.jpg s pôvodným popisom v rámčeku. Pri nasadení dať skutočnú fotku a .pic-label zmazať. -->
+        <div class="pic-wrap r-16x9">
+          <img class="pic" src="ukazka_obr.jpg" width="1200" height="675" alt="The Yellow Bridge between Nusa Lembongan and Nusa Ceningan" loading="lazy" decoding="async">
+          <div class="pic-label" aria-hidden="true"><strong>Tady bude obrázek se žlutým mostem a Blue Lagoon</strong><small>alt: „The Yellow Bridge between Nusa Lembongan and Nusa Ceningan“</small></div>
+        </div>
         <div class="card-body"><span class="tag">Nusa Ceningan</span><h3><a href="nusa-ceningan-yellow-bridge.html">Cross the Yellow Bridge</a></h3><p>Walk or ride over to Nusa Ceningan for the Blue Lagoon viewpoint and quiet cliff roads.</p></div>
       </article>
       <article class="card">
-        <!-- UKÁŽKA, finálne: Tady bude obrázek se surfaři u Jungut Batu -->
-        <img class="pic r-16x9" src="ukazka_obr.jpg" width="1200" height="675" alt="Surfer on the reef break Playgrounds off Jungut Batu" loading="lazy" decoding="async">
+        <!-- UKÁŽKA: ukazka_obr.jpg s pôvodným popisom v rámčeku. Pri nasadení dať skutočnú fotku a .pic-label zmazať. -->
+        <div class="pic-wrap r-16x9">
+          <img class="pic" src="ukazka_obr.jpg" width="1200" height="675" alt="Surfer on the reef break Playgrounds off Jungut Batu" loading="lazy" decoding="async">
+          <div class="pic-label" aria-hidden="true"><strong>Tady bude obrázek se surfaři u Jungut Batu</strong><small>alt: „Surfer on the reef break Playgrounds off Jungut Batu“</small></div>
+        </div>
         <div class="card-body"><span class="tag">Surf</span><h3><a href="surfing-nusa-lembongan.html">Surf the reef breaks</a></h3><p>Playgrounds is the most forgiving break off Jungut Batu. The season runs from about April to October.</p></div>
       </article>
       <article class="card">
-        <!-- UKÁŽKA, finálne: Tady bude obrázek zátoky Mushroom Bay -->
-        <img class="pic r-16x9" src="ukazka_obr.jpg" width="1200" height="675" alt="Calm water at Mushroom Bay on Nusa Lembongan" loading="lazy" decoding="async">
+        <!-- UKÁŽKA: ukazka_obr.jpg s pôvodným popisom v rámčeku. Pri nasadení dať skutočnú fotku a .pic-label zmazať. -->
+        <div class="pic-wrap r-16x9">
+          <img class="pic" src="ukazka_obr.jpg" width="1200" height="675" alt="Calm water at Mushroom Bay on Nusa Lembongan" loading="lazy" decoding="async">
+          <div class="pic-label" aria-hidden="true"><strong>Tady bude obrázek zátoky Mushroom Bay</strong><small>alt: „Calm water at Mushroom Bay on Nusa Lembongan“</small></div>
+        </div>
         <div class="card-body"><span class="tag">Beach</span><h3><a href="nusa-lembongan-beaches.html">Swim at Mushroom Bay</a></h3><p>The calmest bay on the island for swimming, quiet again after the day-trip boats leave in the afternoon.</p></div>
       </article>
     </div>
