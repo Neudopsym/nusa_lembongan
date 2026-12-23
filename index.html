@@ -198,7 +198,7 @@ p { margin: 0; }
 }
 
 /* Hero */
-.hero { position: relative; isolation: isolate; overflow: hidden; padding-block: 56px 64px; }
+.hero { position: relative; isolation: isolate; overflow: hidden; padding-block: 44px 52px; }
 /* Pozadí hero: video nebo fotka. Text zůstává v HTML nad ním, pozadí je čistě dekorativní. */
 .hero-media { position: absolute; inset: 0; z-index: -2; background: radial-gradient(circle at 85% 15%, var(--hero-b) 0, transparent 55%), linear-gradient(160deg, var(--hero-a) 0%, var(--sand) 100%); }
 .hero-media video, .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -213,31 +213,35 @@ p { margin: 0; }
 .hero h1 .l2 { color: var(--ink-soft); }
 .hero .byline { color: var(--ink-soft); }
 .hero .byline a { color: var(--sea); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 36px; align-items: start; }
-@media (max-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
-.coords { font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 48px; align-items: start; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+.coords { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; }
 .hero h1 { margin-top: 10px; }
-.hero h1 .l1 { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(40px, 5.6vw, 68px); line-height: 1.04; overflow-wrap: anywhere; letter-spacing: -0.025em; }
-.hero h1 .l2 { display: block; margin-top: 12px; font-size: clamp(19px, 2.2vw, 23px); font-weight: 600; }
+.hero h1 .l1 { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(36px, 4.8vw, 58px); line-height: 1.04; overflow-wrap: anywhere; letter-spacing: -0.025em; }
+.hero h1 .l2 { display: block; margin-top: 10px; font-size: clamp(17px, 1.9vw, 20px); font-weight: 600; }
 .tldr { margin-top: 22px; padding: 16px 18px; background: var(--paper); border-top: 4px solid var(--sea); border-radius: var(--radius); box-shadow: var(--shadow); max-width: 62ch; }
 .byline { margin-top: 12px; font-size: 14px; }
+/* Hero: TL;DR a riadok autora o kúsok menšie než na podstránkach */
+.hero .tldr { margin-top: 18px; padding: 13px 16px; font-size: 15.5px; line-height: 1.55; max-width: 58ch; }
+.hero .byline { margin-top: 10px; font-size: 13px; }
 
 /* Tabule odjezdů */
-.board { background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 24px 60px -24px rgba(15,59,66,.33); padding: 22px; display: grid; gap: 14px; }
+.board { background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 24px 60px -24px rgba(15,59,66,.33); padding: 16px; display: grid; gap: 10px; }
 .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.board-head h2 { font-size: 26px; }
-.clock { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); }
-.routes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.route { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; background: var(--sand); border: 1px solid var(--line); border-radius: 14px; color: var(--ink); text-decoration: none; transition: border-color 120ms, background-color 120ms; }
+.board-head h2 { font-size: 20px; }
+.clock { font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); }
+.routes { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.route { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 12px; background: var(--sand); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; transition: border-color 120ms, background-color 120ms; }
 .route:hover { border-color: var(--sea); background: var(--sea-tint); }
-.route .r-name { font-weight: 700; }
-.route .r-meta { display: block; font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
-.route .r-go { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--cta); white-space: nowrap; }
+.route .r-name { display: block; font-weight: 700; font-size: 14.5px; line-height: 1.35; }
+.route .r-meta { display: block; font-family: var(--mono); font-size: 11px; color: var(--ink-soft); margin-top: 1px; }
+.route .r-go { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--cta); white-space: nowrap; }
 .btn-primary { display: inline-flex; justify-content: center; align-items: center; gap: 8px; background: var(--cta); color: var(--cta-ink); font-weight: 700; text-decoration: none; border-radius: 999px; padding: 13px 22px; border: 0; cursor: pointer; font-size: 16px; box-shadow: 0 8px 20px -8px var(--cta); }
 .btn-primary:hover { filter: brightness(1.05); }
 .btn-ghost { display: inline-flex; align-items: center; gap: 8px; color: var(--sea); font-weight: 700; text-decoration: none; border: 1.5px solid var(--sea); border-radius: 999px; padding: 11px 18px; }
-.board-note { font-size: 13px; color: var(--ink-soft); }
-@media (max-width: 520px) { .route .r-go-t { display: none; } .route .r-go { font-size: 18px; } }
+.board-note { font-size: 12px; color: var(--ink-soft); }
+.board .btn-primary { padding: 10px 18px; font-size: 14.5px; }
+@media (max-width: 520px) { .route .r-go-t { display: none; } .route .r-go { font-size: 16px; } }
 
 /* Vyhledávač 12Go pod hero. Výška rezervovaná podle formuláře (doladit podle skutečné výšky po nasazení). */
 .search-band { padding-block: 8px 28px; }
